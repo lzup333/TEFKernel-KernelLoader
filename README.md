@@ -51,9 +51,11 @@ KernelLoader/
 
 ## 📚 API 参考
 
-### Mod 接口 (mod_core.h)
+### [内容开发](documents/content.md)
 
 使用 TEFKernel 的物品接口时，将支持 `terraria/wrapper/mod_content.h` 的 TEFKernel SDK 加入 Mod 的头文件路径，然后包含 `mod-api/mod_item.h`。在 `init_mod` 中调用 `mod_register_item(handle, &item)`。物品结构体定义在函数外，Mod 包 ID 取自现有的 `get_info()`。
+
+### Mod 接口 (mod_core.h)
 
 Mod 开发者需要实现以下接口：
 
