@@ -1,7 +1,7 @@
 # Buff
 
 ```c
-#include "tefkernel/terraria/wrapper/mod_content.h"
+#include "mod-api/mod_content.h"
 
 static terraria_mod_buff_t steady;
 
@@ -9,13 +9,13 @@ static void update_steady(terraria_buff_handle_t *content, patch_handle_t player
     /* Buff 激活期间每帧执行。 */
 }
 
-static bool register_steady(const terraria_mod_scope_t *scope) {
+static bool register_steady(kernel_mod_handle_t *handle) {
     const terraria_mod_buff_config_t config = {
         .name = "steady",
         .name_zh = "沉稳", .description_zh = "增加少量魔力。",
         .update = update_steady, .reapply_cap = 600,
     };
-    return terraria_mod_add_buff(scope, &steady, &config);
+    return mod_register_buff(handle, &steady, &config);
 }
 ```
 

@@ -1,7 +1,7 @@
 # 弹幕
 
 ```c
-#include "tefkernel/terraria/wrapper/mod_content.h"
+#include "mod-api/mod_content.h"
 
 static terraria_mod_projectile_t orb;
 
@@ -9,14 +9,14 @@ static void orb_ai(terraria_projectile_handle_t *content, patch_handle_t project
     /* 在这里更新弹幕行为。 */
 }
 
-static bool register_orb(const terraria_mod_scope_t *scope) {
+static bool register_orb(kernel_mod_handle_t *handle) {
     const terraria_mod_projectile_config_t config = {
         .name = "green_orb",
         .name_zh = "绿光球", .width = 16, .height = 16,
         .damage = 18, .timeLeft = 300, .friendly = true, .tileCollide = true,
         .ai = orb_ai,
     };
-    return terraria_mod_add_projectile(scope, &orb, &config);
+    return mod_register_projectile(handle, &orb, &config);
 }
 ```
 

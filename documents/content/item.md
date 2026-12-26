@@ -3,7 +3,7 @@
 **把物品结构体声明在函数外，建议加 `static`。** 内核会保留它的地址，写成 `init_mod` 的普通局部变量会在函数返回后失效。
 
 ```c
-#include "mod-api/mod_item.h"
+#include "mod-api/mod_content.h"
 
 static terraria_mod_item_t test_item = {
     .name = "test_item",

@@ -3,7 +3,7 @@
 在配方注册回调中提交配置：
 
 ```c
-#include "tefkernel/terraria/wrapper/recipe_manager.h"
+#include "mod-api/mod_content.h"
 
 static void add_recipes(void) {
     const terraria_recipe_ingredient_t materials[] = {

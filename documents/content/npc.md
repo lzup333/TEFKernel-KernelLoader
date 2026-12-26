@@ -1,7 +1,7 @@
 # NPC
 
 ```c
-#include "tefkernel/terraria/wrapper/mod_content.h"
+#include "mod-api/mod_content.h"
 
 static terraria_mod_npc_t slime;
 
@@ -9,7 +9,7 @@ static void slime_ai(terraria_npc_handle_t *content, patch_handle_t npc) {
     /* 每帧执行自定义 AI。 */
 }
 
-static bool register_slime(const terraria_mod_scope_t *scope) {
+static bool register_slime(kernel_mod_handle_t *handle) {
     const terraria_mod_npc_config_t config = {
         .name = "green_slime",
         .name_zh = "绿史莱姆", .description_zh = "一只小史莱姆。",
@@ -17,7 +17,7 @@ static bool register_slime(const terraria_mod_scope_t *scope) {
         .aiStyle = 1, .vanilla_ai = true, .ai = slime_ai,
         .hit_sound = "NPCHit1", .death_sound = "NPCDeath1",
     };
-    return terraria_mod_add_npc(scope, &slime, &config);
+    return mod_register_npc(handle, &slime, &config);
 }
 ```
 

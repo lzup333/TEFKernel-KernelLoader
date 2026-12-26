@@ -1,7 +1,7 @@
 # 图格
 
 ```c
-#include "tefkernel/terraria/wrapper/mod_content.h"
+#include "mod-api/mod_content.h"
 
 static terraria_mod_tile_t bench;
 
@@ -9,14 +9,14 @@ static bool interact(terraria_tile_handle_t *content, int x, int y, int player) 
     return true; /* 已处理交互 */
 }
 
-static bool register_bench(const terraria_mod_scope_t *scope) {
+static bool register_bench(kernel_mod_handle_t *handle) {
     const terraria_mod_tile_config_t config = {
         .name = "gem_bench",
         .name_zh = "宝石工作台", .object_style = TERRARIA_TILE_OBJECT_STYLE_2X2,
         .frame_important = true, .on_interact = interact,
         .has_map_color = true, .map_r = 100, .map_g = 80, .map_b = 220,
     };
-    return terraria_mod_add_tile(scope, &bench, &config);
+    return mod_register_tile(handle, &bench, &config);
 }
 ```
 

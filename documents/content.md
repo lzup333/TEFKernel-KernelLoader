@@ -4,13 +4,14 @@ KernelLoader 的 Mod 可用结构体填写内容属性和回调。内核负责�
 
 ## 开始
 
-在已有的 KernelLoader Mod 中包含 `mod-api/mod_item.h`。以下代码放在 Mod 的 C 文件中；`tef_api_imp.c` 仍按 KernelLoader 的方式编译一次。
+在已有的 KernelLoader Mod 中包含 `mod-api/mod_content.h`。
 
 ```c
 #include "mod-api/mod_logger.h"
-#include "mod-api/mod_item.h"
+#include "mod-api/mod_content.h"
 
 void (*mod_logger_write)(mod_log_level_t, const char *, const char *, ...) = NULL;
+
 static terraria_mod_item_t charm = {
     .name = "copper_charm",
     .name_zh = "铜护符",

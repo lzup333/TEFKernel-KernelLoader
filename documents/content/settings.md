@@ -3,7 +3,7 @@
 用结构体描述设置项，通过回调读取和写入配置：
 
 ```c
-#include "tefkernel/terraria/mod_settings.h"
+#include "mod-api/mod_content.h"
 
 static int volume = 80;
 static int get_setting(size_t index) { return volume; }

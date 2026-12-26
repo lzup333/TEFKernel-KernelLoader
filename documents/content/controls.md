@@ -2,21 +2,21 @@
 
 用一份配置同时描述 PC 按键和 PE 按钮：
 
-在 `init_mod` 中调用下方注册函数，传入[初始化时绑定的 Mod 身份](../content.md)。
+在 `init_mod` 中传入 `handle`。
 
 ```c
-#include "tefkernel/terraria/wrapper/mod_control.h"
+#include "mod-api/mod_content.h"
 
 static void open_panel(const terraria_control_scope_t *scope, const char *id, void *user) {
     /* 打开面板。 */
 }
 
-static bool register_controls(const terraria_mod_scope_t *scope) {
+static bool register_controls(kernel_mod_handle_t *handle) {
     const terraria_mod_control_config_t config = {
         .id = "open_panel", .name = "铜护符：打开面板",
         .default_key = "K", .on_press = open_panel,
     };
-    return terraria_mod_control_register(scope, &config);
+    return mod_register_control(handle, &config);
 }
 ```
 
